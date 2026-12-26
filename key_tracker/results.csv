@@ -1,0 +1,101 @@
+source,case,expected,result,scene,lock,horizontal,vertical
+horizontal,rotate=-12 scale=0.85 shift=-72/36,horizontal,horizontal,0.86,0.926,0.951,-0.056
+horizontal,rotate=-12 scale=0.85 shift=60/-40,horizontal,horizontal,0.846,0.926,0.955,-0.039
+horizontal,rotate=-12 scale=0.85 shift=0/0,horizontal,horizontal,0.86,0.926,0.951,-0.056
+horizontal,rotate=-12 scale=1.0 shift=-72/36,horizontal,horizontal,0.882,0.986,0.97,-0.016
+horizontal,rotate=-12 scale=1.0 shift=60/-40,horizontal,horizontal,0.869,0.98,0.958,-0.003
+horizontal,rotate=-12 scale=1.0 shift=0/0,horizontal,horizontal,0.882,0.986,0.97,-0.016
+horizontal,rotate=-12 scale=1.15 shift=-72/36,horizontal,horizontal,0.878,0.949,0.956,-0.068
+horizontal,rotate=-12 scale=1.15 shift=60/-40,horizontal,horizontal,0.866,0.943,0.961,-0.011
+horizontal,rotate=-12 scale=1.15 shift=0/0,horizontal,horizontal,0.878,0.949,0.956,-0.068
+horizontal,rotate=-5 scale=0.85 shift=-72/36,horizontal,horizontal,0.875,0.923,0.949,-0.032
+horizontal,rotate=-5 scale=0.85 shift=60/-40,horizontal,horizontal,0.857,0.929,0.96,-0.049
+horizontal,rotate=-5 scale=0.85 shift=0/0,horizontal,horizontal,0.875,0.923,0.949,-0.032
+horizontal,rotate=-5 scale=1.0 shift=-72/36,horizontal,horizontal,0.935,0.993,0.987,-0.049
+horizontal,rotate=-5 scale=1.0 shift=60/-40,horizontal,horizontal,0.92,0.992,0.985,-0.042
+horizontal,rotate=-5 scale=1.0 shift=0/0,horizontal,horizontal,0.935,0.993,0.987,-0.049
+horizontal,rotate=-5 scale=1.15 shift=-72/36,horizontal,horizontal,0.894,0.944,0.951,-0.08
+horizontal,rotate=-5 scale=1.15 shift=60/-40,horizontal,horizontal,0.884,0.95,0.953,-0.073
+horizontal,rotate=-5 scale=1.15 shift=0/0,horizontal,horizontal,0.894,0.944,0.951,-0.08
+horizontal,rotate=0 scale=0.85 shift=-72/36,horizontal,horizontal,0.89,0.919,0.946,-0.085
+horizontal,rotate=0 scale=0.85 shift=60/-40,horizontal,horizontal,0.882,0.921,0.953,-0.087
+horizontal,rotate=0 scale=0.85 shift=0/0,horizontal,horizontal,0.89,0.919,0.946,-0.085
+horizontal,rotate=0 scale=1.0 shift=-72/36,horizontal,horizontal,0.94,1.0,1.0,-0.044
+horizontal,rotate=0 scale=1.0 shift=60/-40,horizontal,horizontal,0.952,1.0,1.0,-0.044
+horizontal,rotate=0 scale=1.0 shift=0/0,horizontal,horizontal,0.94,1.0,1.0,-0.044
+horizontal,rotate=0 scale=1.15 shift=-72/36,horizontal,horizontal,0.917,0.944,0.957,-0.063
+horizontal,rotate=0 scale=1.15 shift=60/-40,horizontal,horizontal,0.921,0.949,0.962,-0.062
+horizontal,rotate=0 scale=1.15 shift=0/0,horizontal,horizontal,0.917,0.944,0.957,-0.063
+horizontal,rotate=7 scale=0.85 shift=-72/36,horizontal,horizontal,0.882,0.918,0.94,-0.004
+horizontal,rotate=7 scale=0.85 shift=60/-40,horizontal,horizontal,0.885,0.92,0.941,-0.018
+horizontal,rotate=7 scale=0.85 shift=0/0,horizontal,horizontal,0.882,0.918,0.94,-0.004
+horizontal,rotate=7 scale=1.0 shift=-72/36,horizontal,horizontal,0.923,0.984,0.97,-0.065
+horizontal,rotate=7 scale=1.0 shift=60/-40,horizontal,horizontal,0.931,0.984,0.97,-0.072
+horizontal,rotate=7 scale=1.0 shift=0/0,horizontal,horizontal,0.923,0.984,0.97,-0.065
+horizontal,rotate=7 scale=1.15 shift=-72/36,horizontal,horizontal,0.89,0.946,0.936,-0.092
+horizontal,rotate=7 scale=1.15 shift=60/-40,horizontal,horizontal,0.894,0.94,0.957,-0.055
+horizontal,rotate=7 scale=1.15 shift=0/0,horizontal,horizontal,0.89,0.946,0.936,-0.092
+horizontal,rotate=12 scale=0.85 shift=-72/36,horizontal,horizontal,0.878,0.923,0.964,-0.05
+horizontal,rotate=12 scale=0.85 shift=60/-40,horizontal,horizontal,0.883,0.919,0.94,-0.007
+horizontal,rotate=12 scale=0.85 shift=0/0,horizontal,horizontal,0.878,0.923,0.964,-0.05
+horizontal,rotate=12 scale=1.0 shift=-72/36,horizontal,horizontal,0.921,0.977,0.958,-0.093
+horizontal,rotate=12 scale=1.0 shift=60/-40,horizontal,horizontal,0.922,0.985,0.972,-0.067
+horizontal,rotate=12 scale=1.0 shift=0/0,horizontal,horizontal,0.921,0.977,0.958,-0.093
+horizontal,rotate=12 scale=1.15 shift=-72/36,horizontal,horizontal,0.901,0.937,0.962,-0.09
+horizontal,rotate=12 scale=1.15 shift=60/-40,horizontal,horizontal,0.892,0.936,0.951,0.008
+horizontal,rotate=12 scale=1.15 shift=0/0,horizontal,horizontal,0.901,0.937,0.962,-0.09
+horizontal,covered=0,unknown,unknown,0.916,0.881,0.0,0.0
+horizontal,covered=110,unknown,unknown,0.913,0.806,0.0,0.0
+horizontal,covered=255,unknown,unknown,0.596,,,
+horizontal,offscreen,unknown,unknown,0.518,,,
+horizontal,blank,unknown,unknown,0.0,,,
+vertical,rotate=-12 scale=0.85 shift=-72/36,vertical,vertical,0.879,0.914,-0.052,0.895
+vertical,rotate=-12 scale=0.85 shift=60/-40,vertical,vertical,0.882,0.914,-0.026,0.895
+vertical,rotate=-12 scale=0.85 shift=0/0,vertical,vertical,0.879,0.914,-0.052,0.895
+vertical,rotate=-12 scale=1.0 shift=-72/36,vertical,vertical,0.91,0.987,0.014,0.948
+vertical,rotate=-12 scale=1.0 shift=60/-40,vertical,vertical,0.894,0.982,-0.003,0.923
+vertical,rotate=-12 scale=1.0 shift=0/0,vertical,vertical,0.91,0.987,0.014,0.948
+vertical,rotate=-12 scale=1.15 shift=-72/36,vertical,vertical,0.888,0.942,0.017,0.926
+vertical,rotate=-12 scale=1.15 shift=60/-40,vertical,vertical,0.88,0.946,-0.005,0.939
+vertical,rotate=-12 scale=1.15 shift=0/0,vertical,vertical,0.888,0.942,0.017,0.926
+vertical,rotate=-5 scale=0.85 shift=-72/36,vertical,vertical,0.896,0.916,-0.047,0.918
+vertical,rotate=-5 scale=0.85 shift=60/-40,vertical,vertical,0.898,0.912,-0.038,0.9
+vertical,rotate=-5 scale=0.85 shift=0/0,vertical,vertical,0.896,0.916,-0.047,0.918
+vertical,rotate=-5 scale=1.0 shift=-72/36,vertical,vertical,0.939,0.993,0.021,0.972
+vertical,rotate=-5 scale=1.0 shift=60/-40,vertical,vertical,0.921,0.992,0.014,0.967
+vertical,rotate=-5 scale=1.0 shift=0/0,vertical,vertical,0.939,0.993,0.021,0.972
+vertical,rotate=-5 scale=1.15 shift=-72/36,vertical,vertical,0.913,0.948,-0.003,0.96
+vertical,rotate=-5 scale=1.15 shift=60/-40,vertical,vertical,0.912,0.948,-0.005,0.96
+vertical,rotate=-5 scale=1.15 shift=0/0,vertical,vertical,0.913,0.948,-0.003,0.96
+vertical,rotate=0 scale=0.85 shift=-72/36,vertical,vertical,0.876,0.917,0.029,0.923
+vertical,rotate=0 scale=0.85 shift=60/-40,vertical,vertical,0.906,0.917,0.011,0.92
+vertical,rotate=0 scale=0.85 shift=0/0,vertical,vertical,0.876,0.917,0.029,0.923
+vertical,rotate=0 scale=1.0 shift=-72/36,vertical,vertical,0.932,1.0,0.025,1.0
+vertical,rotate=0 scale=1.0 shift=60/-40,vertical,vertical,0.946,1.0,0.025,1.0
+vertical,rotate=0 scale=1.0 shift=0/0,vertical,vertical,0.932,1.0,0.025,1.0
+vertical,rotate=0 scale=1.15 shift=-72/36,vertical,vertical,0.901,0.94,0.051,0.933
+vertical,rotate=0 scale=1.15 shift=60/-40,vertical,vertical,0.917,0.942,0.043,0.938
+vertical,rotate=0 scale=1.15 shift=0/0,vertical,vertical,0.901,0.94,0.051,0.933
+vertical,rotate=7 scale=0.85 shift=-72/36,vertical,vertical,0.884,0.917,-0.045,0.912
+vertical,rotate=7 scale=0.85 shift=60/-40,vertical,vertical,0.902,0.919,-0.036,0.918
+vertical,rotate=7 scale=0.85 shift=0/0,vertical,vertical,0.884,0.917,-0.045,0.912
+vertical,rotate=7 scale=1.0 shift=-72/36,vertical,vertical,0.921,0.986,0.027,0.951
+vertical,rotate=7 scale=1.0 shift=60/-40,vertical,vertical,0.93,0.986,0.035,0.954
+vertical,rotate=7 scale=1.0 shift=0/0,vertical,vertical,0.921,0.986,0.027,0.951
+vertical,rotate=7 scale=1.15 shift=-72/36,vertical,vertical,0.903,0.945,-0.036,0.927
+vertical,rotate=7 scale=1.15 shift=60/-40,vertical,vertical,0.911,0.942,-0.013,0.934
+vertical,rotate=7 scale=1.15 shift=0/0,vertical,vertical,0.903,0.945,-0.036,0.927
+vertical,rotate=12 scale=0.85 shift=-72/36,vertical,vertical,0.907,0.912,0.066,0.875
+vertical,rotate=12 scale=0.85 shift=60/-40,vertical,vertical,0.902,0.919,0.002,0.932
+vertical,rotate=12 scale=0.85 shift=0/0,vertical,vertical,0.907,0.912,0.066,0.875
+vertical,rotate=12 scale=1.0 shift=-72/36,vertical,vertical,0.923,0.98,0.065,0.935
+vertical,rotate=12 scale=1.0 shift=60/-40,vertical,vertical,0.924,0.987,0.032,0.957
+vertical,rotate=12 scale=1.0 shift=0/0,vertical,vertical,0.923,0.98,0.065,0.935
+vertical,rotate=12 scale=1.15 shift=-72/36,vertical,vertical,0.922,0.936,0.049,0.92
+vertical,rotate=12 scale=1.15 shift=60/-40,vertical,vertical,0.911,0.937,-0.06,0.885
+vertical,rotate=12 scale=1.15 shift=0/0,vertical,vertical,0.922,0.936,0.049,0.92
+vertical,covered=0,unknown,unknown,0.904,0.887,0.0,0.0
+vertical,covered=110,unknown,unknown,0.902,0.764,,
+vertical,covered=255,unknown,unknown,0.606,,,
+vertical,offscreen,unknown,unknown,0.53,,,
+vertical,blank,unknown,unknown,0.0,,,

@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  SoracomCoverage:
+    Type: String
+    Default: Japan
+    AllowedValues: [Japan, Global]
+Mappings:
+  SoracomAccounts:
+    Japan:
+      Id: '762707677580'
+    Global:
+      Id: '950858143650'
+Resources:
+  FluxInvokeRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              AWS: !FindInMap [SoracomAccounts, !Ref SoracomCoverage, Id]
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                sts:ExternalId: !Select [2, !Split ['/', !Ref 'AWS::StackId']]
+      Policies:
+        - PolicyName: InvokeCheckLock
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt CheckLock.Arn
+  CheckLock:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 45
+      Environment:
+        Variables:
+          OPENCV_IO_MAX_IMAGE_PIXELS: '16777216'
+          OPENBLAS_NUM_THREADS: '1'
+    Metadata:
+      DockerContext: ..
+      Dockerfile: lambda/Dockerfile
+      DockerTag: py313
+Outputs:
+  FunctionArn:
+    Value: !GetAtt CheckLock.Arn
+  FluxRoleArn:
+    Value: !GetAtt FluxInvokeRole.Arn
+  FluxExternalId:
+    Value: !Select [2, !Split ['/', !Ref 'AWS::StackId']]
+  FluxInvokeUrl:
+    Value: !Sub 'https://lambda.${AWS::Region}.${AWS::URLSuffix}/2015-03-31/functions/${CheckLock}/invocations'
