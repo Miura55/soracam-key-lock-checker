@@ -5,10 +5,9 @@ stack_name = "soracam-key-lock-checker"
 resolve_s3 = true
 s3_prefix = "soracam-key-lock-checker"
 region = "ap-northeast-1"
-profile = "kmiura-sso"
 confirm_changeset = true
 capabilities = "CAPABILITY_IAM"
-image_repositories = ["CheckLock=842842563143.dkr.ecr.ap-northeast-1.amazonaws.com/soracamkeylockcheckerdbd07f69/checklockef66dd8arepo"]
+resolve_image_repos = true
 
 [default.global.parameters]
 region = "ap-northeast-1"

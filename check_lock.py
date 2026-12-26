@@ -120,7 +120,7 @@ def check_image(data):
     }[result["orientation"]]
     return dict(status=status,label=label,**result)
 
-def check_url(url):
+def download_image(url, *, timeout=(5,20)):
     # 署名付きURLは記録しない。Markdown由来のエスケープを除去。
     url=url.strip().replace(r'\&','&').replace(r'\~','~').replace(r'\_','_')
     try:
@@ -129,7 +129,7 @@ def check_url(url):
             raise ValueError()
     except ValueError:
         raise ValueError("HTTPSの画像URLを指定してください") from None
-    with requests.get(url,stream=True,timeout=(5,20),allow_redirects=False) as r:
+    with requests.get(url,stream=True,timeout=timeout,allow_redirects=False) as r:
         if r.status_code!=200:
             hint=" 署名の有効期限とURLを確認してください" if r.status_code==403 else ""
             raise ValueError(f"HTTP {r.status_code}"+hint)
@@ -138,7 +138,10 @@ def check_url(url):
             data.extend(chunk)
             if len(data)>12*1024*1024:
                 raise ValueError("画像が12MiBを超えています")
-    return check_image(data)
+    return data
+
+def check_url(url):
+    return check_image(download_image(url))
 
 def main():
     parser=argparse.ArgumentParser(description="ソラカメの撮影時点のサムターン方向をJSONで表示")

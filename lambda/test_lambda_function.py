@@ -42,7 +42,15 @@ class LambdaTests(unittest.TestCase):
         self.assertEqual(result["output"]["status"], "locked")
         self.assertIn("輪郭", result["output"]["reason"])
         self.assertNotIn("private", str(result))
+        self.assertEqual(get.call_args.kwargs["timeout"], (2, 3))
         self.assertFalse(get.call_args.kwargs["allow_redirects"])
+
+    @patch("check_lock.requests.get")
+    def test_warmup(self, get):
+        result = lambda_handler({"warmup": True}, None)
+        self.assertEqual(result["output"]["status"], "unknown")
+        self.assertIn("初期化", result["output"]["reason"])
+        get.assert_not_called()
 
     @patch("check_lock.requests.get")
     def test_invalid(self, get):
@@ -57,5 +65,6 @@ class LambdaTests(unittest.TestCase):
         self.assertIn("403", result["output"]["reason"])
         get.side_effect = requests.Timeout(self.event["imageUrl"])
         result = lambda_handler(self.event, None)
+        self.assertIn("タイムアウト", result["output"]["reason"])
         self.assertEqual(result["output"]["status"], "unknown")
         self.assertNotIn("private", str(result))

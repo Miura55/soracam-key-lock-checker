@@ -1,10 +1,17 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Parameters:
+  EnableProvisionedConcurrency:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'false'
+    Description: Keep one live environment initialized (additional charges).
   SoracomCoverage:
     Type: String
     Default: Japan
     AllowedValues: [Japan, Global]
+Conditions:
+  KeepReady: !Equals [!Ref EnableProvisionedConcurrency, 'true']
 Mappings:
   SoracomAccounts:
     Japan:
@@ -32,13 +39,20 @@ Resources:
             Statement:
               - Effect: Allow
                 Action: lambda:InvokeFunction
-                Resource: !GetAtt CheckLock.Arn
+                Resource:
+                  - !GetAtt CheckLock.Arn
+                  - !Sub '${CheckLock.Arn}:live'
   CheckLock:
     Type: AWS::Serverless::Function
     Properties:
       PackageType: Image
+      AutoPublishAlias: live
+      ProvisionedConcurrencyConfig: !If
+        - KeepReady
+        - ProvisionedConcurrentExecutions: 1
+        - !Ref AWS::NoValue
       Architectures: [x86_64]
-      MemorySize: 1024
+      MemorySize: 2048
       Timeout: 45
       Environment:
         Variables:
@@ -56,4 +70,4 @@ Outputs:
   FluxExternalId:
     Value: !Select [2, !Split ['/', !Ref 'AWS::StackId']]
   FluxInvokeUrl:
-    Value: !Sub 'https://lambda.${AWS::Region}.${AWS::URLSuffix}/2015-03-31/functions/${CheckLock}/invocations'
+    Value: !Sub 'https://lambda.${AWS::Region}.${AWS::URLSuffix}/2015-03-31/functions/${CheckLock}/invocations?Qualifier=live'

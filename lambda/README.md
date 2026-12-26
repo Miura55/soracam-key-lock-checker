@@ -5,8 +5,10 @@ Python 3.13 と OpenCV headless を含む x86_64 コンテナを AWS SAM でビ�
 ```bash
 cd lambda
 sam build
-sam deploy --guided --stack-name key-lock-checker --region ap-northeast-1
+sam deploy
 ```
+
+通常の `sam deploy` では SAM が ECR リポジトリを自動解決します。名前付きプロファイルを使う場合は、作業するシェルで `export AWS_PROFILE="プロファイル名"` を実行するか、デプロイのたびに `sam deploy --profile プロファイル名` を実行してください。`--guided` で設定を保存すると、プロファイル名やアカウント ID を含む ECR URI が samconfig.toml に書き戻される場合があります。
 
 ## Flux Webhook の AWS Signature V4 設定
 
@@ -57,3 +59,42 @@ uv run python -m unittest -v
 ```
 
 通信をモックし、実画像のテストにはローカルの original.jpg を使用します。ファイルがない場合は該当テストをスキップします。署名付き URL を含むイベントはリポジトリに保存しないでください。
+
+## Flux の 10 秒タイムアウト対策
+
+デプロイ後、既存の Webhook も最新の FluxInvokeUrl に更新します。末尾の `?Qualifier=live` を含めて指定してください。従来の URL は互換性のため呼び出せますが、事前確保した環境は使われません。
+
+### 手動で切り分ける場合
+
+通常のデプロイ後、Lambda コンソールの live エイリアスにテストイベント `{"warmup": true}` を送信し、完了直後に Flux を再実行します。外部通信せずに基準画像で初回処理を実行します。出力は unknown です。同じ実行環境の再利用は保証されません。通常の呼び出し料金が適用されます。
+
+### 継続的に実行環境を確保する場合
+
+Provisioned Concurrency は既定で無効です。有効化すると 2,048 MB の環境を 1 つ確保し、リクエストがない間も追加料金が発生します。lambda ディレクトリで以下を実行します。グローバルカバレッジの場合は Japan を Global に変更してください。
+
+```bash
+sam build
+sam deploy --parameter-overrides EnableProvisionedConcurrency=true SoracomCoverage=Japan
+```
+
+無効化するには同じコマンドで true を false に変更して再デプロイします。以後もデプロイ時は希望するパラメーター値を指定してください。事前確保した環境では初期化時に warmup_ms が記録されます。CloudWatch の START 行でバージョン番号を確認します。並行リクエストや通信遅延によるタイムアウトは起こり得ます。
+
+## 解錠時だけ Flux から Slack に通知する
+
+1. Lambda を呼び出す Webhook アクションの OUTPUT で、レスポンス全体を判定結果用のチャネルに送ります。JSON の構造は変更しません。
+2. その出力先チャネルに「Slack 通知」アクションを追加します。CONDITION の「アクションの実行条件」に次の式を入力します。
+
+```text
+payload.output.status == "unlocked"
+```
+
+3. CONFIG の URL に通知先 Slack チャンネルの Incoming Webhook URL を設定し、Simple モードで次のメッセージを指定します。URL はリポジトリに保存しないでください。
+
+```text
+🔓 撮影時の玄関の鍵は解錠方向です。
+判定理由：${payload.output.reason}
+```
+
+解錠と判定するたびに通知します。locked、unknown、Webhook のタイムアウト時には解錠通知は届きません。通知がない場合も施錠済みとは限りません。
+
+[Flux の Slack 通知設定](https://users.soracom.io/ja-jp/docs/flux/action-slack/)
